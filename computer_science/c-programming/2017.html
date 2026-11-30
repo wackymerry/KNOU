@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>C프로그래밍 2017 기출 (25문항)</title>
+<link rel="stylesheet" href="../quiz.css">
+
+<style>.c-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,Consolas,monospace;background:rgba(128,128,128,.09);padding:14px;border-radius:8px;margin:12px 0}.source-note{display:block;color:#a36b25;font-size:12px;margin-top:8px}.opt-label span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}</style>
+</head>
+<body>
+
+
+<div class="top-bar">
+  <div class="top-left">
+    <a class="btn-home" href="../index.html">← 메인</a>
+    <div>
+      <div class="top-title">C프로그래밍 2017 기출 (25문항)</div>
+    <div class="top-sub" id="answered-count">진행: 0 / 25 문항</div>
+    </div>
+  </div>
+  <div class="timer-box">
+    <span class="timer-val" id="timer">00:00</span>
+    <button class="btn-pause" id="pauseBtn" onclick="togglePause()">일시정지</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="intro-card">
+    <p>텍스트 추출본을 기반으로 복원한 문제입니다. 일부 기호 및 표식은 원본 대조가 필요합니다. 채점은 방송대 공식 정답표 기준이며 복수 정답을 포함합니다.</p>
+    <h2>2017학년도 1학기 기말시험 문제은행 (1~25번)</h2>
+    <p>기말 범위 · 교재 전체 (해당 멀티미디어 강의 포함)</p>
+    <p>라디오버튼으로 정답을 선택하고, 필요시 하단의 <b>A~D 유형</b>을 체크하세요.<br>
+    (A: 개념 알고 품 / B: 원리 모름 / C: 개념 생소 / D: 계산·적용 막힘)</p>
+    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div id="quiz-list"></div>
+
+  <div class="submit-wrap">
+    <button class="btn-submit" onclick="gradeQuiz()">25문항 제출 및 종합 진단 받기</button>
+  </div>
+
+  <div id="report-section">
+    <h2 style="margin-top:0;">📊 2017학년도 1학기 기말시험 문제은행 진단 결과</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div id="unit-breakdown"></div>
+    <h3 style="margin:16px 0 6px; font-size:15px;">📋 일정 관리 대화 전달용 요약 보고서</h3>
+    <textarea class="report-text" id="report-textarea" readonly></textarea>
+    <div id="score-receipt" class="score-receipt"></div>
+    <button class="btn-copy" onclick="copyReport()">보고서 텍스트 복사하기</button>
+    <a class="btn-home-bottom" href="../index.html">🏠 과목 메인 포털로 돌아가기</a>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"num": 1, "unit": "기초", "q": "사용자 정의 명칭으로 올바른 것은?", "options": ["For", "2knou", "int", "OLUN TV"], "ans": 0, "exp": "C는 대소문자를 구별하므로 For는 유효하다."}, {"num": 2, "unit": "기초", "q": "변수선언 형식으로 올바른 것은?", "options": ["a int;", "double a;", "short a int;", "int char a;"], "ans": 1, "exp": "double a;가 올바른 선언이다."}, {"num": 3, "unit": "연산자", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int a, b, c, result;\n    a=10; b=20; c=30;\n    result=-a*b/5+c%7;\n    printf(&quot;result=%d\\n&quot;, result);\n}</pre><small class=\"source-note\">텍스트 추출 오류로 일부 기호·표식을 복원한 문항 (원본 대조 필요)</small>", "options": ["result=-36", "result=-37", "result=-38", "result=-39"], "ans": 2, "exp": "-10×20/5+30%7=-40+2=-38이다."}, {"num": 4, "unit": "입출력", "q": "다음 프로그램의 결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    char var=&#x27;A&#x27;;\n    putchar(var+2);\n    putchar(&#x27;K&#x27;+1);\n}</pre>", "options": ["A+2 K+2", "B L", "A+2 K", "CL"], "ans": 3, "exp": "A+2=C, K+1=L이다."}, {"num": 5, "unit": "제어문", "q": "다음 프로그램의 출력결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int i, j;\n    i=j=4;\n    if(i==3)\n        if(i==4)\n            printf(&quot;\\n%d&quot;, i=i+j);\n        else\n            printf(&quot;\\n%d&quot;, i=i-j);\n    printf(&quot;\\n%d&quot;, i);\n}</pre>", "options": ["0", "3", "4", "7"], "ans": 2, "exp": "i=4라 바깥 if가 거짓이고 마지막에 4만 출력한다."}, {"num": 6, "unit": "제어문", "q": "다음 프로그램의 출력결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int a=10, b;\n    b=(a&gt;15)? (a-1): (a-1);\n    printf(&quot;b=%d&quot;, b);\n}</pre>", "options": ["b=9", "b=10", "b=14", "b=15"], "ans": 0, "exp": "10>15가 거짓이므로 b=9이다."}, {"num": 7, "unit": "함수", "q": "변수 선언은 어디에서 이루어지는가?<pre class=\"c-code\">#include &lt;stdio.h&gt; // ㉠\nvoid display_line(void); // ㉡\nvoid main() { // ㉢\n    display_line(); // ㉣\n    printf(&quot;\\nThis is an Example program!\\n&quot;); // ㉤\n    display_line();\n}\n/* print asterisk line*/ // ㉥\nvoid display_line(void) { // ㉦\n    int couner; // ㉧\n    for(counter=0; counter&lt;20; counter++) // ㉨\n        printf(&quot;*&quot;); // ㉩\n}</pre><small class=\"source-note\">원본의 변수명 couner와 counter 불일치를 유지했습니다.</small>", "options": ["㉡", "㉣", "㉧", "㉨"], "ans": 2, "exp": "㉧의 int couner;가 변수 선언이다. 원본에는 이후 counter와 철자가 다르게 인쇄되어 있다."}, {"num": 8, "unit": "함수", "q": "설명문은 어디인가?<pre class=\"c-code\">#include &lt;stdio.h&gt; // ㉠\nvoid display_line(void); // ㉡\nvoid main() { // ㉢\n    display_line(); // ㉣\n    printf(&quot;\\nThis is an Example program!\\n&quot;); // ㉤\n    display_line();\n}\n/* print asterisk line*/ // ㉥\nvoid display_line(void) { // ㉦\n    int couner; // ㉧\n    for(counter=0; counter&lt;20; counter++) // ㉨\n        printf(&quot;*&quot;); // ㉩\n}</pre><small class=\"source-note\">원본의 변수명 couner와 counter 불일치를 유지했습니다.</small>", "options": ["㉢", "㉤", "㉥", "㉦"], "ans": 2, "exp": "/* ... */는 주석이다."}, {"num": 9, "unit": "전처리", "q": "선행처리기는 어느 부분인가?<pre class=\"c-code\">#include &lt;stdio.h&gt; // ㉠\nvoid display_line(void); // ㉡\nvoid main() { // ㉢\n    display_line(); // ㉣\n    printf(&quot;\\nThis is an Example program!\\n&quot;); // ㉤\n    display_line();\n}\n/* print asterisk line*/ // ㉥\nvoid display_line(void) { // ㉦\n    int couner; // ㉧\n    for(counter=0; counter&lt;20; counter++) // ㉨\n        printf(&quot;*&quot;); // ㉩\n}</pre><small class=\"source-note\">원본의 변수명 couner와 counter 불일치를 유지했습니다.</small>", "options": ["㉠", "㉢", "㉣", "㉥"], "ans": 0, "exp": "#include는 전처리 지시문이다."}, {"num": 10, "unit": "함수", "q": "사용자 정의 함수의 원형 선언은 어느 부분인가?<pre class=\"c-code\">#include &lt;stdio.h&gt; // ㉠\nvoid display_line(void); // ㉡\nvoid main() { // ㉢\n    display_line(); // ㉣\n    printf(&quot;\\nThis is an Example program!\\n&quot;); // ㉤\n    display_line();\n}\n/* print asterisk line*/ // ㉥\nvoid display_line(void) { // ㉦\n    int couner; // ㉧\n    for(counter=0; counter&lt;20; counter++) // ㉨\n        printf(&quot;*&quot;); // ㉩\n}</pre><small class=\"source-note\">원본의 변수명 couner와 counter 불일치를 유지했습니다.</small>", "options": ["㉡", "㉣", "㉤", "㉥"], "ans": 0, "exp": "void display_line(void);가 함수 원형이다."}, {"num": 11, "unit": "함수", "q": "사용자 정의 함수의 호출은 어느 부분인가?<pre class=\"c-code\">#include &lt;stdio.h&gt; // ㉠\nvoid display_line(void); // ㉡\nvoid main() { // ㉢\n    display_line(); // ㉣\n    printf(&quot;\\nThis is an Example program!\\n&quot;); // ㉤\n    display_line();\n}\n/* print asterisk line*/ // ㉥\nvoid display_line(void) { // ㉦\n    int couner; // ㉧\n    for(counter=0; counter&lt;20; counter++) // ㉨\n        printf(&quot;*&quot;); // ㉩\n}</pre><small class=\"source-note\">원본의 변수명 couner와 counter 불일치를 유지했습니다.</small>", "options": ["㉠", "㉡", "㉣", "㉥"], "ans": 2, "exp": "display_line();가 함수 호출이다."}, {"num": 12, "unit": "함수", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int i=1, j=2;\n    {\n        int i=3;\n        { int i=4; }\n        printf(&quot;i=%d&quot;, i);\n    }\n    printf(&quot;i=%d&quot;, i);\n}</pre>", "options": ["i=4 i=3", "i=3 i=1", "i=4 i=1", "i=4 i=4"], "ans": 1, "exp": "안쪽 블록 종료 후 i=3, 바깥 블록에서는 i=1이다."}, {"num": 13, "unit": "제어문", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int n=11;\n    switch(n%5) {\n        case 0: printf(&quot;나머지는 0&quot;);\n        case 1: printf(&quot;나머지는 1&quot;);\n        case 2: printf(&quot;나머지는 2&quot;); break;\n        default: printf(&quot;나머지는 3이나 4\\n&quot;);\n    }\n}</pre>", "options": ["나머지는 1", "나머지는 1 나머지는 2", "나머지는 2", "나머지는 2 나머지는 3이나 4"], "ans": 1, "exp": "11%5=1이고 case 1에 break가 없어 case 2까지 출력한다."}, {"num": 14, "unit": "함수", "q": "표준함수에 대한 설명으로 올바르지 않은 것은?", "options": ["원형은 헤더파일에 선언되어 있다.", "실체는 라이브러리 파일에 수록되어 있다.", "원형과 실체가 알려져 있어야 한다.", "헤더파일을 #define 시켜야 한다."], "ans": 3, "exp": "헤더는 #include로 포함한다."}, {"num": 15, "unit": "함수", "q": "문자형, 정수형, 실수형 매개변수 a1, a2, a3를 갖고 배정도 실수형 자료를 반환하는 함수 fcn의 헤더는?", "options": ["int fcn(int a1, int a2, int a3)", "int fcn(char a1, int a2, float a3)", "double fcn(int a1, int a2, int a3)", "double fcn(char a1, int a2, float a3)"], "ans": 3, "exp": "반환형 double, 매개변수 char, int, float이다."}, {"num": 16, "unit": "배열·포인터", "q": "배열에 대한 설명 중 올바르지 않은 것은?", "options": ["각 원소를 변수처럼 사용한다.", "배열명을 증가시키거나 감소시킬 수 있다.", "초기화할 때 중괄호를 사용한다.", "다차원 배열도 만들 수 있다."], "ans": 1, "exp": "배열명은 증가·감소시킬 수 없다."}, {"num": 17, "unit": "배열·포인터", "q": "다음 프로그램의 결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int a[4]={10,20,};\n    printf(&quot;%d %d %d %d\\n&quot;, a[0],a[1],a[2],a[3]);\n}</pre>", "options": ["10 20", "10 20 10 20", "10 20 20 20", "10 20 0 0"], "ans": 3, "exp": "생략된 배열 원소는 0으로 초기화된다."}, {"num": 18, "unit": "배열·포인터", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int i;\n    int a[5]={1,2,3,4,5};\n    int *p=a;\n    for(i=0; i&lt;5; i++)\n        p[i]=p[i]+2;\n    for(i=0; i&lt;5; i++)\n        printf(&quot;%d&quot;, p[i]);\n}</pre><small class=\"source-note\">텍스트 추출 오류로 일부 기호·표식을 복원한 문항 (원본 대조 필요)</small>", "options": ["1 2 3 4 5", "1 3 5", "3 4 5 6 7", "에러 발생"], "ans": 2, "exp": "각 원소에 2를 더해 3 4 5 6 7이 된다."}, {"num": 19, "unit": "배열·포인터", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    int a=10, b=20, c=30;\n    int *array[3]={&amp;a, &amp;b, &amp;c};\n    printf(&quot;%d&quot;, *array[1]);\n}</pre><small class=\"source-note\">텍스트 추출 오류로 일부 기호·표식을 복원한 문항 (원본 대조 필요)</small>", "options": ["10", "20", "30", "에러 발생"], "ans": 1, "exp": "array[1]은 &b이며 값은 20이다."}, {"num": 20, "unit": "배열·포인터", "q": "다음 프로그램의 실행결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nvoid main() {\n    char *names[4]={&quot;Korea&quot;,&quot;National&quot;,&quot;Open&quot;,&quot;University&quot;};\n    printf(&quot;%s&quot;, names[2]);\n}</pre>", "options": ["Ko", "KoreaNational", "KN", "Open"], "ans": 3, "exp": "names[2]는 Open이다."}, {"num": 21, "unit": "구조체", "q": "㉠의 결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nstruct person {\n    char x[20];\n    char y[20];\n};\nvoid main() {\n    struct person MAN[3]={{&quot;AAA&quot;,&quot;BBB&quot;},{&quot;CCC&quot;,&quot;DDD&quot;},{&quot;EEE&quot;,&quot;FFF&quot;}};\n    printf(&quot;%s&quot;, MAN[1].x); // ㉠\n    printf(&quot;%s&quot;, MAN[2].y); // ㉡\n}</pre>", "options": ["AAA", "BBB", "CCC", "DDD"], "ans": 2, "exp": "MAN[1].x는 CCC이다."}, {"num": 22, "unit": "구조체", "q": "㉡의 결과로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\nstruct person {\n    char x[20];\n    char y[20];\n};\nvoid main() {\n    struct person MAN[3]={{&quot;AAA&quot;,&quot;BBB&quot;},{&quot;CCC&quot;,&quot;DDD&quot;},{&quot;EEE&quot;,&quot;FFF&quot;}};\n    printf(&quot;%s&quot;, MAN[1].x); // ㉠\n    printf(&quot;%s&quot;, MAN[2].y); // ㉡\n}</pre>", "options": ["AAA", "DDD", "EEE", "FFF"], "ans": 3, "exp": "MAN[2].y는 FFF이다."}, {"num": 23, "unit": "파일처리", "q": "빈칸 ㉠에 들어갈 내용으로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\n#include &lt;stdlib.h&gt;\nvoid main() {\n    FILE *fp;\n    int c;\n    if((fp=[㉠](&quot;oldname.dat&quot;, &quot;rb&quot;)) == NULL) {\n        exit(1);\n    }\n    while((c=fgetc(fp)) != EOF)\n        fprintf([㉡], &quot;%c&quot;, c);\n    fclose(fp);\n}</pre>", "options": ["fscanf", "fopen", "fprintf", "malloc"], "ans": 1, "exp": "fopen은 파일을 연다."}, {"num": 24, "unit": "파일처리", "q": "빈칸 ㉡에 들어갈 내용으로 올바른 것은?<pre class=\"c-code\">#include &lt;stdio.h&gt;\n#include &lt;stdlib.h&gt;\nvoid main() {\n    FILE *fp;\n    int c;\n    if((fp=[㉠](&quot;oldname.dat&quot;, &quot;rb&quot;)) == NULL) {\n        exit(1);\n    }\n    while((c=fgetc(fp)) != EOF)\n        fprintf([㉡], &quot;%c&quot;, c);\n    fclose(fp);\n}</pre>", "options": ["stdout", "stdin", "stderr", "stdio"], "ans": 0, "exp": "stdout은 표준 출력이다."}, {"num": 25, "unit": "동적할당", "q": "힙(heap)에 대한 설명으로 잘못된 것은?", "options": ["메모리 동적할당을 위해 프로그래머가 사용하는 영역이다.", "memset() 등의 함수로 할당받을 수 있다.", "사용이 끝나면 자동으로 해제되지 않는다.", "실행 중 필요한 만큼 공간을 할당받을 때 사용한다."], "ans": 1, "exp": "memset은 할당 함수가 아니다."}];
+
+const userAns = new Array(QUESTIONS.length).fill(null);
+const userType = new Array(QUESTIONS.length).fill(null);
+let seconds = 0;
+let paused = false;
+let submitted = false;
+
+const timerInterval = setInterval(() => {
+  if (!paused && !submitted) {
+    seconds++;
+    document.getElementById("timer").textContent = formatTime(seconds);
+  }
+}, 1000);
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function togglePause() {
+  paused = !paused;
+  document.getElementById("pauseBtn").textContent = paused ? "재개" : "일시정지";
+}
+
+function escapeOption(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function renderQuiz() {
+  const list = document.getElementById("quiz-list");
+  const numCircles = ["①", "②", "③", "④"];
+  list.innerHTML = QUESTIONS.map((item, idx) => `
+    <div class="q-card" id="card-${idx}">
+      <div class="q-meta">
+        <span class="q-num">문제 ${item.num}</span>
+        <span class="q-unit">${item.unit}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="opt-list">
+        ${item.options.map((opt, oIdx) => `
+          <label class="opt-label" id="lbl-${idx}-${oIdx}">
+            <input type="radio" name="q${idx}" value="${oIdx}" onchange="selectOpt(${idx}, ${oIdx})">
+            <span>${numCircles[oIdx]} ${escapeOption(opt)}</span>
+          </label>
+        `).join("")}
+      </div>
+      <div class="type-row">
+        <span class="type-title">자가 유형 분류:</span>
+        <div class="type-btns">
+          ${["A", "B", "C", "D"].map(t => `
+            <button type="button" class="t-btn" id="tbtn-${idx}-${t}" onclick="selectType(${idx}, '${t}')">${t}</button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="exp-box" id="exp-${idx}">
+        <b>${item.disputed ? "원본 선택지 오류 의심 · 채점 제외" : "정답: " + (Array.isArray(item.ans) ? item.ans.map(a => numCircles[a]).join(", ") : numCircles[item.ans])}</b><br>${item.exp}
+      </div>
+    </div>
+  `).join("");
+}
+
+function selectOpt(qIdx, oIdx) {
+  if (submitted) return;
+  userAns[qIdx] = oIdx;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`lbl-${qIdx}-${i}`).classList.toggle("selected", i === oIdx);
+  }
+  const done = userAns.filter(v => v !== null).length;
+  document.getElementById("answered-count").textContent = `진행: ${done} / 25 문항`;
+  document.getElementById("progress-fill").style.width = `${(done / 25) * 100}%`;
+}
+
+function selectType(qIdx, t) {
+  if (submitted) return;
+  userType[qIdx] = (userType[qIdx] === t) ? null : t;
+  ["A", "B", "C", "D"].forEach(code => {
+    document.getElementById(`tbtn-${qIdx}-${code}`).classList.toggle("active", userType[qIdx] === code);
+  });
+}
+
+function gradeQuiz() {
+  if (submitted) return;
+  const unanswered = userAns.filter(v => v === null).length;
+  if (unanswered > 0 && !confirm(`아직 풀지 않은 문제가 ${unanswered}개 있습니다. 그래도 제출하고 진단할까요?`)) {
+    return;
+  }
+  submitted = true;
+  document.querySelectorAll("#quiz-list input, #quiz-list button, .btn-submit").forEach(e=>e.disabled=true);
+  clearInterval(timerInterval);
+
+  let correctCnt = 0;
+  const unitStats = {};
+  const typeStats = { A: [], B: [], C: [], D: [] };
+  const wrongList = [];
+
+  QUESTIONS.forEach((item, idx) => {
+    if (!unitStats[item.unit]) unitStats[item.unit] = { total: 0, ok: 0 };
+    unitStats[item.unit].total++;
+
+    const card = document.getElementById(`card-${idx}`);
+    const exp = document.getElementById(`exp-${idx}`);
+    exp.classList.add("show");
+
+    const chosen = userAns[idx];
+    const isOk = Array.isArray(item.ans) ? item.ans.includes(chosen) : chosen === item.ans;
+    if (isOk) {
+      correctCnt++;
+      unitStats[item.unit].ok++;
+      card.classList.add("correct");
+    } else {
+      card.classList.add("wrong");
+      wrongList.push(item.num);
+      if (chosen !== null) {
+        document.getElementById(`lbl-${idx}-${chosen}`).classList.add("ans-bad");
+      }
+    }
+    (Array.isArray(item.ans) ? item.ans : [item.ans]).forEach(a => document.getElementById(`lbl-${idx}-${a}`).classList.add("ans-ok"));
+
+    const finalType = userType[idx] || (isOk ? "A" : "B");
+    typeStats[finalType].push(item.num);
+  });
+
+  const score = Math.round((correctCnt / 25) * 100);
+  const avgSec = Math.round(seconds / 25);
+
+  document.getElementById("stat-grid").innerHTML = `
+    <div class="stat-box"><div class="stat-num">${correctCnt} / 25 (${score}점)</div><div class="stat-lbl">정답 수 및 환산 점수</div></div>
+    <div class="stat-box"><div class="stat-num">${formatTime(seconds)}</div><div class="stat-lbl">총 소요 시간 (문항당 ${avgSec}초)</div></div>
+    <div class="stat-box"><div class="stat-num">A:${typeStats.A.length} / B:${typeStats.B.length}</div><div class="stat-lbl">유형 A(완벽) / B(원리부족)</div></div>
+    <div class="stat-box"><div class="stat-num">C:${typeStats.C.length} / D:${typeStats.D.length}</div><div class="stat-lbl">유형 C(생소) / D(계산·적용)</div></div>
+  `;
+
+  let unitHtml = "<h3 style='font-size:15px; margin:12px 0 6px;'>📚 단원별 성취도</h3><table class='mini-tbl' style='width:100%;'><tr><th>단원</th><th>정답/문항</th><th>정답률</th></tr>";
+  const unitLines = [];
+  for (const [u, st] of Object.entries(unitStats)) {
+    const pct = Math.round((st.ok / st.total) * 100);
+    unitHtml += `<tr><td style='text-align:left;'>${u}</td><td>${st.ok} / ${st.total}</td><td><b>${pct}%</b></td></tr>`;
+    unitLines.push(`- ${u}: ${st.ok}/${st.total} (${pct}%)`);
+  }
+  unitHtml += "</table>";
+  document.getElementById("unit-breakdown").innerHTML = unitHtml;
+
+  const speedEval = avgSec <= 60 ? "빠름 (실전 시간 충분)" : avgSec <= 90 ? "적정 (계산 문항 시간 배분 유의)" : "다소 느림 (개념 정립 후 반복 숙달 필요)";
+
+  const reportText = `[C프로그래밍 2017학년도 1학기 기말시험 문제은행 학습 진단 보고서]
+1. 학습 범위 및 문항 수: C프로그래밍 전 범위 25문항 (1~25번)
+2. 실제 풀이 시간: 총 ${formatTime(seconds)} (문항당 평균 ${avgSec}초)
+3. 득점 결과: ${correctCnt} / 25문항 정답 (${score}점)
+4. A~D 유형 분포:
+   - A (개념 알고 품): ${typeStats.A.length}문항 ${typeStats.A.length ? '(' + typeStats.A.join(', ') + '번)' : ''}
+   - B (원리 부족): ${typeStats.B.length}문항 ${typeStats.B.length ? '(' + typeStats.B.join(', ') + '번)' : ''}
+   - C (개념 생소): ${typeStats.C.length}문항 ${typeStats.C.length ? '(' + typeStats.C.join(', ') + '번)' : ''}
+   - D (계산·적용 막힘): ${typeStats.D.length}문항 ${typeStats.D.length ? '(' + typeStats.D.join(', ') + '번)' : ''}
+5. 단원별 정답률:
+${unitLines.join("\n")}
+6. 오답 문항(재풀이 대상): ${wrongList.length ? wrongList.join(", ") + "번" : "없음 (만점)"}
+7. 학습 속도 평가: ${speedEval}`;
+
+  document.getElementById("report-textarea").value = reportText;
+  window.showScoreReceipt?.({correct: correctCnt, total: QUESTIONS.length, units: unitStats, report: document.getElementById("report-textarea").value});
+  const repSec = document.getElementById("report-section");
+  repSec.style.display = "block";
+  repSec.scrollIntoView({ behavior: "smooth" });
+}
+
+function copyReport() {
+  const ta = document.getElementById("report-textarea");
+  ta.select();
+  document.execCommand("copy");
+  alert("진단 보고서가 클립보드에 복사되었습니다!");
+}
+
+renderQuiz();
+document.querySelectorAll('.mini-tbl').forEach(tbl => {
+  if (!tbl.closest('.mem-wrap') && !tbl.parentElement.classList.contains('tbl-wrap')) {
+    const wrap = document.createElement('div');
+    wrap.className = 'tbl-wrap';
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  }
+});
+</script>
+<script src="../scores.js"></script>
+</body>
+</html>
+
